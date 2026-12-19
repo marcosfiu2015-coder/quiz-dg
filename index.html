@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volta ao Brasil DG</title>
+<meta name="claude:search" content="Quiz de viagem pelo Brasil em que o jogador adivinha destinos nacionais a partir de dicas que aparecem aos poucos, com cronômetro e quatro opções de resposta. Ilustrações em estilo cartão-postal de praias, serra, morros, cataratas e ponte. Jogo de perguntas e respostas, trivia de turismo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ld1:#0b3aa8;--ld2:#ffffff;--ld3:#0d1f4d;--ld4:#4a5f8a;--ld5:#0a8fd6;--ld6:#d6e4fb;--ld7:#eef4ff;--ld8:#fff1e8;--ld9:#dcebff;--ld10:#0b3aa8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ld1:#071a4a;--ld2:#0c2a6b;--ld3:#eef3ff;--ld4:#a9bce6;--ld5:#2bc8f5;--ld6:#1f4a99;--ld7:#12367f;--ld8:#3a2a3f;--ld9:#163f86;--ld10:#9cc4ff}}
+:root[data-theme=dark]{--ld1:#071a4a;--ld2:#0c2a6b;--ld3:#eef3ff;--ld4:#a9bce6;--ld5:#2bc8f5;--ld6:#1f4a99;--ld7:#12367f;--ld8:#3a2a3f;--ld9:#163f86;--ld10:#9cc4ff}
+:root{color-scheme:light dark;
+--bg:var(--ld1);--card:var(--ld2);--ink:var(--ld3);--soft:var(--ld4);
+--sun:#ffb703;--coral:#ff6a13;--sea:var(--ld5);--line:var(--ld6);--opt:var(--ld7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;
+background-image:radial-gradient(circle at 15% 10%,#ffffff18 0 120px,transparent 121px),radial-gradient(circle at 90% 85%,#ff6a1333 0 180px,transparent 181px)}
+main{max-width:560px;margin:0 auto;padding:16px 16px 28px;min-height:100%;display:flex;flex-direction:column;gap:12px}
+header{display:flex;align-items:center;justify-content:space-between;color:#fff}
+.brand{display:flex;align-items:center;gap:8px;font:800 22px/1 "Baloo 2",sans-serif;color:#0b3aa8;background:#fff;border-radius:16px;padding:6px 16px 6px 8px;box-shadow:0 6px 18px #00000030}
+.brand img{display:block;height:50px;width:auto}
+.brand span{padding-top:4px}.brand em{font-style:normal;color:#ff6a13}
+header{gap:14px}.sep{width:2px;height:34px;background:#ffffffaa;border-radius:2px;margin-right:auto}
+.hud{font:800 20px/1 "Baloo 2",sans-serif;color:#fff;border:3px solid var(--coral);border-radius:99px;padding:10px 18px 7px;white-space:nowrap}
+.ttl{position:relative;text-align:center;color:#fff;padding-bottom:20px}
+.ttl h1{font-size:clamp(36px,9vw,50px);margin-top:6px}
+.route{position:absolute;left:0;bottom:0;width:100%;height:36px}
+.plane{position:absolute;width:30px;height:30px;fill:#7fb2ff}
+.p1{right:4%;bottom:12px;transform:rotate(80deg)}
+.foot{height:44px;padding:0;margin-bottom:6px}.p2{left:44%;bottom:10px;transform:rotate(70deg)}
+.pic{position:relative;border-radius:16px;overflow:hidden;margin-bottom:12px}
+.pic .tag{position:absolute;left:10px;top:10px;margin:0;background:var(--coral);color:#fff;font-size:16px;padding:5px 14px;box-shadow:0 3px 10px #0004}
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:14px;font-size:17px;white-space:nowrap}
+.prog em{flex:1;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog em i{display:block;height:100%;background:var(--coral);border-radius:9px}
+.q{text-align:center;font-size:clamp(30px,7.5vw,42px);margin:4px 0 12px}
+.opts button .l{color:var(--coral);font:800 22px/1 "Baloo 2",sans-serif;flex:none;width:1.2em}
+.opts button.sel{border-color:var(--coral);background:var(--ld8)}
+.card{background:var(--card);border-radius:22px;box-shadow:0 14px 40px #00000040;overflow:hidden}
+.scene{display:block;width:100%;height:auto;aspect-ratio:400/170}
+.pad{padding:18px 18px 20px}h1,h2{font-family:"Baloo 2",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,8vw,48px)}h2{font-size:clamp(24px,5vw,30px)}
+p{margin:.4em 0}
+.muted{color:var(--soft)}
+button,.btn{font:800 17px/1.2 Nunito,sans-serif;border:0;border-radius:14px;min-height:50px;padding:12px 18px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;width:100%;text-align:center}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.go{background:var(--coral);color:#fff;box-shadow:0 5px 0 #c94d08}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #c94d08}
+.zap{background:#25d366;color:#08351a;box-shadow:0 5px 0 #179c4a}
+.zap.off{background:var(--line);color:var(--soft);box-shadow:none;cursor:default}
+.want{margin-top:18px;padding:16px;border-radius:16px;background:var(--opt)}
+.want h3{font:800 22px/1.1 "Baloo 2",sans-serif;margin:0}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.pk{width:auto;min-height:44px;padding:8px 14px;font-size:15px;background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.pk[aria-pressed=true]{background:#25d366;border-color:#25d366;color:#08351a}
+.pk[disabled]{opacity:.45;cursor:default}
+.ghost{background:var(--opt);color:var(--ink)}
+.row{display:grid;gap:10px;margin-top:14px}
+.stamps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 4px}
+.stamps span{background:var(--opt);border:2px dashed var(--line);border-radius:10px;padding:8px 12px;text-align:center;font-weight:800;font-size:13px}
+.stamps .hit{background:var(--coral);border:2px solid var(--coral);color:#fff;transform:rotate(-2deg)}
+.stamps .miss{opacity:.5}
+.timer{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:-4px 0 12px}
+.timer i{display:block;height:100%;background:var(--sea);width:100%;transition:width .25s linear}
+.timer i.low{background:var(--coral)}
+.tag{display:inline-block;background:var(--sun);color:#0d1f4d;font-weight:800;font-size:13px;border-radius:99px;padding:3px 10px;margin-bottom:8px}
+ol.clues{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:8px}
+ol.clues li{background:var(--ld9);border-radius:14px;padding:12px 14px;text-align:center;font-size:17px}
+ol.clues li.new{animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.more{background:transparent;color:var(--ld10);border:2px solid currentColor;min-height:46px;font-size:16px;margin:0 auto 14px;width:auto;border-radius:12px;padding:8px 20px}
+.more svg{width:22px;height:22px;fill:#ffb703;flex:none}
+.more[disabled]{opacity:.4;cursor:default}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{background:var(--opt);color:var(--ink);border:2px solid var(--line);font-size:16px;min-height:58px;text-align:left;justify-content:flex-start;gap:10px;padding:10px 12px}
+.opts button:hover:not([disabled]){border-color:var(--sea)}
+.opts button.ok{background:#21b573;border-color:#21b573;color:#fff}
+.opts button.bad{background:#e04848;border-color:#e04848;color:#fff}
+.opts button.ok .l,.opts button.bad .l{color:#fff}
+.go[disabled]{opacity:.45;cursor:default;box-shadow:none}
+.opts button[disabled]{cursor:default}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;background:var(--opt)}
+.fb strong{font-size:18px}
+.big{font:800 clamp(52px,14vw,76px)/1 "Baloo 2",sans-serif;color:var(--coral)}
+.bars{display:grid;gap:8px;margin:14px 0 4px}
+.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.bars em{height:12px;border-radius:9px;background:var(--line);overflow:hidden;display:block}
+.bars em i{display:block;height:100%;background:var(--sea)}
+.small{font-size:13px}
+footer{color:#ffffffcc;font-size:13px;text-align:center;margin-top:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header><div class="brand"><img src="logo.png" alt="" width="76" height="50"><span>DG <em>Viagens</em></span></div><i class="sep"></i><div class="hud" id="hud">0 pts</div></header>
+  <div class="ttl"><h1>Volta ao Brasil</h1>
+    <svg class="route" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M10 38 Q120 0 220 20 T360 16" fill="none" stroke="#ffffff70" stroke-width="2" stroke-dasharray="6 6"/></svg>
+    <svg class="plane p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
+  <section class="card" id="app" aria-live="polite"><div class="pad"><p id="boot-msg">Carregando o jogo…</p></div></section>
+  <footer><div class="ttl foot"><svg class="route" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 36 Q90 4 170 22 T400 10" fill="none" stroke="#ffffff70" stroke-width="2" stroke-dasharray="6 6"/></svg>
+    <svg class="plane p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
+    Volta ao Brasil · um quiz da DG Viagens</footer>
+</main>
+<script>
+window.onerror=function(m,s,l,c){var p=document.getElementById("boot-msg")||document.getElementById("app");if(p)p.textContent="Erro: "+m+" (linha "+l+")"};
+</script>
+<script>
+(function(){
+'use strict';
+const ZAP='5511940170943', ZAP_TXT='(11) 94017-0943';
+const TIME=20;
+
+/* Cenas em estilo cartão-postal */
+const SCENES={
+nordeste:`<svg class="scene" viewBox="0 0 400 170" role="img" aria-label="Praia com coqueiro e jangada">
+<defs><linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3f0"/><stop offset="1" stop-color="#d9f4ff"/></linearGradient>
+<linearGradient id="mn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18b6c4"/><stop offset="1" stop-color="#5fe0d6"/></linearGradient></defs>
+<rect width="400" height="170" fill="url(#sn)"/><circle cx="320" cy="48" r="28" fill="#ffc93c"/><circle cx="320" cy="48" r="38" fill="#ffc93c" opacity=".25"/>
+<path d="M0 96 Q100 88 200 96 T400 94 V130 H0Z" fill="url(#mn)"/><path d="M0 112 Q120 104 240 112 T400 110" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>
+<path d="M0 128 Q200 116 400 130 V170 H0Z" fill="#f6dfa6"/><path d="M0 150 Q200 140 400 152 V170 H0Z" fill="#ecc985"/>
+<g transform="translate(230 74)"><path d="M0 26 H54 L48 34 H6Z" fill="#8a5a2b"/><path d="M26 26 V-30" stroke="#6b4320" stroke-width="3"/><path d="M28 -28 Q56 -2 50 22 H28Z" fill="#fff"/><path d="M28 -28 Q44 -6 40 22 H28Z" fill="#ff5a4e"/></g>
+<path d="M92 160 Q86 110 104 62" stroke="#8a5a2b" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M92 160 Q86 110 104 62" stroke="#a87440" stroke-width="3" fill="none" transform="translate(3 0)"/>
+<g fill="#1f9a57"><path d="M104 62 Q70 44 40 66 Q72 52 104 64Z"/><path d="M104 62 Q140 40 170 62 Q138 52 104 64Z"/><path d="M104 62 Q96 26 66 18 Q94 34 102 64Z"/><path d="M104 62 Q122 26 150 22 Q122 38 106 64Z"/><path d="M104 62 Q86 70 74 96 Q90 74 104 64Z" fill="#167a44"/></g>
+<circle cx="100" cy="66" r="5" fill="#6b4320"/><circle cx="108" cy="67" r="5" fill="#6b4320"/></svg>`,
+serra:`<svg class="scene" viewBox="0 0 400 170" role="img" aria-label="Serra com pinheiros e casa enxaimel">
+<defs><linearGradient id="ss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9d8ea"/><stop offset="1" stop-color="#eef5f8"/></linearGradient></defs>
+<rect width="400" height="170" fill="url(#ss)"/>
+<path d="M0 100 Q60 60 120 86 Q180 50 250 84 Q320 56 400 82 V170 H0Z" fill="#9fc0b4"/>
+<path d="M0 120 Q80 92 160 112 Q260 88 400 110 V170 H0Z" fill="#5f9a7e"/>
+<g fill="#2e6b52">${[20,48,330,360,388].map((x,i)=>`<path d="M${x} ${132-i%2*8} l14 -44 l14 44Z"/><path d="M${x+4} ${112-i%2*8} l10 -34 l10 34Z"/>`).join('')}</g>
+<rect x="0" y="138" width="400" height="32" fill="#3f7d5f"/>
+<g transform="translate(160 64)"><path d="M-8 34 L45 -6 L98 34Z" fill="#8c3b2e"/><path d="M-8 34 L45 -6 L50 -2 L4 34Z" fill="#a9483a"/>
+<rect x="2" y="34" width="86" height="56" fill="#f7efe2"/>
+<g stroke="#5b3a24" stroke-width="4" fill="none"><path d="M2 34 H88 M2 62 H88 M2 88 H88 M2 34 V90 M30 34 V90 M60 34 V90 M88 34 V90 M2 34 L30 62 M60 62 L88 34"/></g>
+<rect x="38" y="62" width="14" height="26" fill="#5b3a24"/><rect x="10" y="66" width="14" height="14" fill="#7fb6d4"/><rect x="66" y="66" width="14" height="14" fill="#7fb6d4"/></g>
+<g>${[[134,150,'#6b7fe0'],[150,156,'#9a6fd6'],[262,152,'#6b7fe0'],[280,158,'#4fa3e0'],[118,160,'#4fa3e0'],[298,150,'#9a6fd6']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="11" fill="${c}"/><circle cx="${x-3}" cy="${y-3}" r="4" fill="#fff" opacity=".35"/>`).join('')}</g></svg>`,
+rio:`<svg class="scene" viewBox="0 0 400 170" role="img" aria-label="Pão de Açúcar com bondinho sobre a baía">
+<defs><linearGradient id="sr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ffe3b0"/></linearGradient>
+<linearGradient id="mr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8fc4"/><stop offset="1" stop-color="#58c3e0"/></linearGradient></defs>
+<rect width="400" height="170" fill="url(#sr)"/><circle cx="80" cy="56" r="24" fill="#fff1c9"/>
+<path d="M0 104 Q60 92 120 100 L170 96 L400 100 V128 H0Z" fill="url(#mr)"/>
+<path d="M150 112 Q150 72 190 70 Q226 72 228 112Z" fill="#5f8f6a"/><path d="M190 70 Q226 72 228 112 H206 Q206 84 190 70Z" fill="#4a7556"/>
+<path d="M250 112 Q244 38 290 24 Q330 34 334 112Z" fill="#6b9a73"/><path d="M290 24 Q330 34 334 112 H312 Q312 50 290 24Z" fill="#527c5b"/>
+<path d="M290 26 L190 72" stroke="#3a3a3a" stroke-width="1.4"/><g transform="translate(238 46) rotate(-25)"><rect x="-8" y="-4" width="16" height="11" rx="3" fill="#ff6a13"/><rect x="-5" y="-1" width="4" height="4" fill="#fff"/><rect x="1" y="-1" width="4" height="4" fill="#fff"/></g>
+<path d="M0 128 Q200 118 400 130 V170 H0Z" fill="#f4d9a0"/>
+<rect y="146" width="400" height="24" fill="#fff"/><path d="${Array.from({length:21},(_,i)=>`M${i*20-10} 158 q10 -12 20 0 t20 0`).join(' ')}" stroke="#222" stroke-width="3" fill="none"/></svg>`,
+foz:`<svg class="scene" viewBox="0 0 400 170" role="img" aria-label="Cataratas em meio à mata com arco-íris">
+<defs><linearGradient id="sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3f2"/><stop offset="1" stop-color="#e3f6ff"/></linearGradient>
+<linearGradient id="wf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfeef7"/></linearGradient></defs>
+<rect width="400" height="170" fill="url(#sf)"/>
+<path d="M210 110 A120 120 0 0 1 400 70" stroke="#ff6a13" stroke-width="5" fill="none" opacity=".55"/><path d="M216 112 A114 114 0 0 1 400 78" stroke="#ffb703" stroke-width="5" fill="none" opacity=".55"/><path d="M222 114 A108 108 0 0 1 400 86" stroke="#2bc8f5" stroke-width="5" fill="none" opacity=".55"/>
+<path d="M0 70 Q60 56 130 66 L130 70 Q200 58 270 66 L400 62 V82 H0Z" fill="#2f7a46"/>
+<path d="M0 80 H400 V96 H0Z" fill="#6b5a3e"/>
+${[[10,40],[62,36],[112,44],[168,30],[214,50],[276,34],[326,44]].map(([x,w])=>`<path d="M${x} 80 h${w} l${w*.1} 52 h-${w*1.2}Z" fill="url(#wf)"/><path d="M${x+w*.3} 84 v40" stroke="#a9dcea" stroke-width="2"/>`).join('')}
+<path d="M0 124 Q100 116 200 126 T400 122 V170 H0Z" fill="#cfe9df"/><path d="M0 140 Q120 130 240 142 T400 138 V170 H0Z" fill="#7cb8a2"/>
+<g fill="#1f6b3c">${[0,40,360,390].map(x=>`<circle cx="${x}" cy="60" r="22"/><circle cx="${x+18}" cy="70" r="16"/>`).join('')}</g></svg>`,
+floripa:`<svg class="scene" viewBox="0 0 400 170" role="img" aria-label="Ponte pênsil ligando a ilha ao continente">
+<defs><linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb7ef"/><stop offset="1" stop-color="#d4ecff"/></linearGradient>
+<linearGradient id="mp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a6fb0"/><stop offset="1" stop-color="#3fa2d8"/></linearGradient></defs>
+<rect width="400" height="170" fill="url(#sp)"/><circle cx="340" cy="40" r="20" fill="#fff5cc"/>
+<path d="M0 92 Q50 60 110 84 Q160 64 210 88 L400 80 V120 H0Z" fill="#8fbf9a"/>
+<path d="M0 110 H400 V170 H0Z" fill="url(#mp)"/>
+<path d="M0 104 H70 L70 112 H0Z M330 104 H400 V112 H330Z" fill="#7a8a99"/>
+<g stroke="#9aa7b3" stroke-width="6"><path d="M120 108 V38"/><path d="M280 108 V38"/></g>
+<path d="M60 104 Q90 70 120 40 Q200 120 280 40 Q310 70 340 104" stroke="#5f6d7a" stroke-width="3" fill="none"/>
+<g stroke="#5f6d7a" stroke-width="1">${Array.from({length:19},(_,i)=>{const x=128+i*8,t=(x-120)/160,y=40+320*t*(1-t)*.5;return `<path d="M${x} ${y.toFixed(1)} V104"/>`}).join('')}</g>
+<rect x="60" y="102" width="280" height="6" fill="#4d5a66"/>
+<g stroke="#fff" stroke-width="2" opacity=".6" fill="none"><path d="M20 130 q12 -4 24 0"/><path d="M200 140 q12 -4 24 0"/><path d="M320 128 q12 -4 24 0"/></g></svg>`
+};
+
+/* 10 destinos: nome, estado (mostrado na pergunta) e cena */
+const DEST={
+rio:['Rio de Janeiro','Rio de Janeiro','rio'],
+gramado:['Gramado','Serra Gaúcha','serra'],
+salvador:['Salvador','Bahia','nordeste'],
+porto:['Porto Seguro','Bahia','nordeste'],
+foz:['Foz do Iguaçu','Paraná','foz'],
+floripa:['Florianópolis','Santa Catarina','floripa'],
+maceio:['Maceió','Alagoas','nordeste'],
+natal:['Natal','Rio Grande do Norte','nordeste'],
+fortaleza:['Fortaleza','Ceará','nordeste'],
+recife:['Recife','Pernambuco','nordeste']
+};
+const KEYS=Object.keys(DEST), N=KEYS.length;
+
+/* Banco de perguntas: destino, resposta, 3 erradas, 3 dicas (da mais difícil à mais fácil), curiosidade, título opcional */
+const Q=[
+['rio','Cristo Redentor',['Pão de Açúcar','Escadaria Selarón','Maracanã'],['Fica no alto do morro do Corcovado.','Foi inaugurado em 1931.','É uma das Novas Sete Maravilhas do Mundo.'],'Dá para subir de trem pela Floresta da Tijuca, vá cedo para pegar menos fila.'],
+['rio','Pão de Açúcar',['Cristo Redentor','Morro Dois Irmãos','Pedra da Gávea'],['Fica na Urca, na entrada da Baía de Guanabara.','A subida é feita em duas etapas, passando pelo Morro da Urca.','O bondinho funciona desde 1912.'],'O pôr do sol lá de cima é um dos mais bonitos do Rio.'],
+['rio','Escadaria Selarón',['Arcos da Lapa','Parque Lage','Museu do Amanhã'],['Liga a Lapa a Santa Teresa.','Um artista chileno passou anos decorando os degraus.','Mais de 200 degraus cobertos de azulejos coloridos.'],'Tem azulejos enviados por visitantes do mundo inteiro.'],
+['rio','Maracanã',['Engenhão','Mineirão','Arena Fonte Nova'],['Foi inaugurado para a Copa do Mundo de 1950.','Recebeu as finais das Copas de 1950 e 2014.','O templo do futebol carioca.'],'Dá para fazer tour pelos vestiários e pela beira do gramado.'],
+['rio','Copacabana',['Ipanema','Leblon','Barra da Tijuca'],['Tem um forte histórico num dos cantos.','O calçadão tem desenho de ondas em pedra portuguesa.','A maior festa de Réveillon do Brasil acontece nessa praia.'],'Quem vai no Réveillon costuma vestir branco e pular sete ondas.'],
+['rio','Museu do Amanhã',['Escadaria Selarón','Jardim Botânico','Arcos da Lapa'],['Fica na Praça Mauá, na zona portuária.','Prédio branco e futurista, projetado por Santiago Calatrava.','Um museu de ciências sobre o futuro do planeta.'],'Ao lado fica o Boulevard Olímpico, com murais gigantes de grafite.'],
+['rio','Jardim Botânico',['Parque Lage','Floresta da Tijuca','Aterro do Flamengo'],['Foi criado por Dom João VI em 1808.','Tem uma alameda de palmeiras-imperiais.','Milhares de espécies de plantas no meio da cidade.'],'Bem pertinho fica o Parque Lage, com café dentro de um casarão.'],
+['gramado','Lago Negro',['Rua Coberta','Mini Mundo','Lago Joaquina Rita Bier'],['Fica no centro de Gramado.','Dá para passear de pedalinho em forma de cisne.','O nome vem das árvores escuras trazidas da Floresta Negra, na Alemanha.'],'No outono as folhas mudam de cor e o lago fica ainda mais bonito.'],
+['gramado','Natal Luz',['Festival de Cinema','Oktoberfest','Festa da Uva'],['Acontece em Gramado no fim do ano.','Tem desfiles de Natal pelas ruas e espetáculo no lago.','É um dos maiores eventos natalinos do Brasil.'],'Os ingressos dos espetáculos costumam esgotar, vale garantir cedo.','Que evento é esse?'],
+['gramado','Catedral de Pedra',['Rua Coberta','Lago Negro','Mini Mundo'],['Fica em Canela, vizinha de Gramado.','Construída em estilo gótico com pedra basáltica.','O nome oficial é Igreja Nossa Senhora de Lourdes.'],'À noite a igreja fica iluminada e vira um dos cartões-postais da Serra.'],
+['gramado','Cascata do Caracol',['Vale dos Vinhedos','Lago Negro','Snowland'],['Fica num parque estadual em Canela.','Uma queda d’água com 131 metros.','Dá para ver de um mirante ou descer a escadaria até lá embaixo.'],'Perto dela fica um passeio de bondinho aéreo sobre o vale.'],
+['gramado','Rua Coberta',['Lago Negro','Catedral de Pedra','Avenida Borges de Medeiros'],['Fica bem no centro de Gramado.','Tem cobertura de vidro e funciona até em dia de chuva.','Cheia de restaurantes e palco de eventos da cidade.'],'É um ótimo ponto para tomar um café colonial depois dos passeios.'],
+['gramado','Festival de Cinema',['Natal Luz','Festa da Colheita','Oktoberfest'],['Acontece no Palácio dos Festivais.','Atores famosos passam pelo tapete vermelho.','O troféu se chama Kikito.'],'É realizado em Gramado desde os anos 1970.','Que evento é esse?'],
+['gramado','Snowland',['Mini Mundo','Lago Negro','Cascata do Caracol'],['Fica em Gramado e funciona o ano inteiro.','É coberto e bem gelado lá dentro.','Um parque de neve onde dá para esquiar e andar de snowboard.'],'Leve luvas e meia grossa, o parque empresta as roupas de neve.'],
+['gramado','Mini Mundo',['Snowland','Rua Coberta','Catedral de Pedra'],['Fica em Gramado e encanta as crianças.','Tudo lá é bem pequeno.','Um parque de miniaturas de construções famosas.'],'Tem trenzinho, castelo e até aeroporto em miniatura.'],
+['gramado','Vale dos Vinhedos',['Cascata do Caracol','Lago Negro','Mini Mundo'],['Fica em Bento Gonçalves, a pouco mais de 1h de Gramado.','Região de imigração italiana.','Famoso pelas vinícolas e pela degustação de vinhos.'],'Dá para combinar com o passeio de trem Maria Fumaça.'],
+['gramado','Mundo a Vapor',['Mini Mundo','Snowland','Catedral de Pedra'],['Fica em Canela.','Um museu de máquinas que funcionam a vapor.','Na fachada, um trem parece atravessar a parede e cair na rua.'],'A fachada lembra um acidente real de trem em Paris, em 1895.'],
+['gramado','Café colonial',['Fondue','Galeto','Churrasco'],['Herança dos imigrantes alemães e italianos.','Servido no fim da tarde, numa mesa farta.','Pães, cucas, geleias, frios, bolos e doces à vontade.'],'Vá com fome: é praticamente um jantar.','Que delícia é essa?'],
+['gramado','Fondue',['Café colonial','Galeto','Barreado'],['Prato perfeito para as noites frias da Serra.','Em Gramado muita gente come em rodízio.','Tem de queijo, de carne e de chocolate com frutas.'],'O prato é de origem suíça e virou marca registrada da Serra Gaúcha.','Que delícia é essa?'],
+['gramado','Hortênsia',['Orquídea','Girassol','Lavanda'],['Floresce na Serra perto do Natal.','Pode ser azul, lilás ou rosa.','Deu nome à região e à avenida que liga Gramado a Canela.'],'A cor muda conforme a acidez da terra onde ela é plantada.','Que flor é essa?'],
+['gramado','Skyglass',['Cascata do Caracol','Mundo a Vapor','Lago Negro'],['Fica em Canela, sobre o Vale do Quilombo.','Uma plataforma com piso de vidro.','Você caminha suspenso no ar, a centenas de metros do fundo do vale.'],'Quem tem medo de altura costuma tirar a foto de mãos dadas com alguém.'],
+['gramado','Nova Petrópolis',['Bento Gonçalves','Canela','Caxias do Sul'],['Fica a cerca de 30 minutos de Gramado.','Tem a Praça das Flores e um labirinto verde.','É conhecida como “Jardim da Serra Gaúcha”.'],'A cidade também é chamada de capital nacional do cooperativismo.','Que cidade é essa?'],
+['salvador','Salvador',['Recife','Natal','Maceió'],['Foi a primeira capital do Brasil.','Tem o Pelourinho, com casarões coloridos.','O Elevador Lacerda liga a Cidade Baixa à Cidade Alta.'],'A culinária baiana é atração à parte: acarajé, moqueca e abará.','Que cidade é essa?'],
+['salvador','Igreja do Bonfim',['Igreja de São Francisco','Catedral Basílica','Mercado Modelo'],['Fica na Cidade Baixa, na chamada Colina Sagrada.','Em janeiro tem a famosa Lavagem das escadarias.','Ali se amarram as fitinhas coloridas com três pedidos.'],'A tradição é dar três nós na fitinha e fazer um pedido em cada.'],
+['salvador','Praia do Forte',['Morro de São Paulo','Porto de Galinhas','Pipa'],['Fica no litoral norte da Bahia, cerca de 1h30 de Salvador.','Tem as ruínas de um castelo do século XVI, o Castelo Garcia d’Ávila.','Abriga uma base famosa do Projeto Tamar, das tartarugas marinhas.'],'A vila é cheia de lojinhas e restaurantes, ótima para passear à noite.'],
+['salvador','Morro de São Paulo',['Porto de Galinhas','Pipa','Jericoacoara'],['Fica numa ilha da Bahia, a de Tinharé.','Não circulam carros comuns na vila.','As praias têm número: Primeira, Segunda, Terceira, Quarta…'],'Dá para chegar de catamarã saindo de Salvador.'],
+['salvador','Chapada Diamantina',['Lençóis Maranhenses','Jericoacoara','Fernando de Noronha'],['Fica no interior da Bahia.','A cidade de Lençóis é a porta de entrada.','Tem a Cachoeira da Fumaça e o Morro do Pai Inácio.'],'É destino de trilhas: leve tênis confortável e contrate guia local.'],
+['porto','Porto Seguro',['Ilhéus','Itacaré','Arraial d’Ajuda'],['Foi nessa região que a esquadra de Cabral chegou em 1500.','Tem a famosa Passarela do Álcool, cheia de barracas e música à noite.','Cidade baiana famosa pelas excursões de formatura e pelo axé.'],'Na Cidade Histórica, no alto, fica o Marco do Descobrimento.','Que cidade é essa?'],
+['porto','Trancoso',['Arraial d’Ajuda','Caraíva','Itacaré'],['Fica ao sul de Porto Seguro.','Casinhas coloridas em volta de um gramado chamado Quadrado.','Uma igrejinha branca no fim do Quadrado, de frente para o mar.'],'O Quadrado fica ainda mais charmoso à noite, com os restaurantes à luz de velas.'],
+['porto','Arraial d’Ajuda',['Trancoso','Caraíva','Santa Cruz Cabrália'],['Chega-se de balsa, atravessando o rio a partir de Porto Seguro.','Tem a Rua do Mucugê, cheia de lojinhas e restaurantes.','Fica no alto de uma falésia e tem um grande parque aquático.'],'É uma boa base para quem quer praia de dia e agito à noite.'],
+['porto','Caraíva',['Trancoso','Arraial d’Ajuda','Morro de São Paulo'],['Fica no extremo sul do município de Porto Seguro.','Não entra carro: você atravessa o rio de canoa.','Vila rústica de ruas de areia, entre o rio e o mar.'],'É para quem quer desligar: simples, rústica e muito tranquila.'],
+['porto','Recife de Fora',['Coroa Vermelha','Parrachos de Maracajaú','Galés de Maragogi'],['Fica em frente a Porto Seguro, em mar aberto.','Só dá para visitar na maré baixa.','Um parque marinho com piscinas naturais entre corais.'],'Leve máscara de mergulho: os peixinhos chegam bem perto.'],
+['foz','Cataratas do Iguaçu',['Usina de Itaipu','Cachoeira da Fumaça','Salto do Yucumã'],['Ficam num parque nacional dividido entre Brasil e Argentina.','São cerca de 275 quedas d’água.','A maior delas se chama Garganta do Diabo.'],'Do lado brasileiro se vê o panorama; do lado argentino, as quedas de pertinho.'],
+['foz','Usina de Itaipu',['Belo Monte','Tucuruí','Ponte da Amizade'],['Fica no rio Paraná.','É uma obra binacional, de Brasil e Paraguai.','Uma das maiores usinas hidrelétricas do mundo.'],'Tem visita guiada e, em algumas noites, a barragem é iluminada.'],
+['foz','Marco das Três Fronteiras',['Ponte da Amizade','Usina de Itaipu','Parque das Aves'],['Fica onde o rio Iguaçu encontra o rio Paraná.','Dali você enxerga três países ao mesmo tempo.','Brasil, Argentina e Paraguai.'],'No fim da tarde tem espetáculo cultural com o pôr do sol de fundo.'],
+['foz','Parque das Aves',['Marco das Três Fronteiras','Usina de Itaipu','Macuco Safari'],['Fica ao lado da entrada do parque das Cataratas.','Você entra em viveiros enormes no meio da mata.','Tucanos, araras e flamingos voando ao seu redor.'],'Dá para visitar no mesmo dia das Cataratas, de tão perto.'],
+['foz','Macuco Safari',['Parque das Aves','Usina de Itaipu','Marco das Três Fronteiras'],['Começa com um passeio pela mata do parque nacional.','Depois você entra num bote no rio Iguaçu.','O barco chega bem perto das quedas e todo mundo sai encharcado.'],'Leve uma muda de roupa e capa para o celular.'],
+['foz','Ponte da Amizade',['Ponte Hercílio Luz','Ponte Rio-Niterói','Usina de Itaipu'],['Liga Foz do Iguaçu a outro país.','Do outro lado fica Ciudad del Este, no Paraguai.','Por ela passam os turistas que vão às compras.'],'Confira a cota de compras da Receita antes de atravessar.'],
+['floripa','Ponte Hercílio Luz',['Ponte Rio-Niterói','Ponte da Amizade','Ponte Estaiada'],['Liga a ilha ao continente.','Inaugurada em 1926, ficou anos fechada e reabriu em 2019.','É a maior ponte pênsil do Brasil e cartão-postal da cidade.'],'À noite ela fica toda iluminada e rende fotos lindas.'],
+['floripa','Lagoa da Conceição',['Lagoa do Peri','Lagoa Rodrigo de Freitas','Lagoa da Pampulha'],['Fica no meio da ilha.','Point de kitesurf e passeios de barco.','Cercada de bares, restaurantes e vida noturna animada.'],'Do Mirante da Lagoa você vê a lagoa, as dunas e o mar de uma vez.'],
+['floripa','Jurerê Internacional',['Canasvieiras','Joaquina','Campeche'],['Fica no norte da ilha.','Casas de alto padrão e mar calmo.','Famosa pelos beach clubs badalados.'],'O mar calminho é ótimo para quem viaja com crianças.'],
+['floripa','Joaquina',['Jurerê Internacional','Campeche','Canasvieiras'],['Fica no leste da ilha, perto da Lagoa da Conceição.','Ondas fortes, já recebeu campeonatos de surfe.','Dunas enormes para descer de sandboard.'],'Dá para alugar a prancha de sandboard ali mesmo, ao pé das dunas.'],
+['floripa','Santo Antônio de Lisboa',['Lagoa da Conceição','Jurerê Internacional','Campeche'],['Bairro de colonização açoriana, de frente para a baía.','Casinhas coloniais e uma igreja do século XVIII.','Restaurantes de ostras com vista para o pôr do sol.'],'Florianópolis é a maior produtora de ostras do Brasil.'],
+['floripa','Ilha do Campeche',['Ilha do Mel','Ilha Grande','Ilha do Arvoredo'],['Fica em frente à praia do Campeche.','O número de visitantes por dia é limitado.','Água cristalina e desenhos antigos gravados nas pedras.'],'Na temporada vale chegar cedo, as vagas acabam rápido.'],
+['maceio','Maceió',['Natal','Salvador','João Pessoa'],['Capital de Alagoas.','Tem as praias de Pajuçara e do Francês.','Jangadas levam os turistas às piscinas naturais da Pajuçara.'],'O mar de Maceió tem tons de verde e azul que mudam ao longo do dia.','Que cidade é essa?'],
+['maceio','Maragogi',['Porto de Galinhas','Jericoacoara','Natal'],['Fica no litoral norte de Alagoas.','Faz parte da Costa dos Corais.','É chamado de “Caribe brasileiro” por causa das galés, piscinas naturais longe da costa.'],'As galés ficam a alguns quilômetros da praia e o passeio sai de catamarã.'],
+['maceio','São Miguel dos Milagres',['Maragogi','Praia do Forte','Pipa'],['Fica em Alagoas, na chamada Rota Ecológica.','Pousadas charmosas e praias quase desertas.','Bem perto dá para ver peixes-boi num projeto de proteção em Porto de Pedras.'],'É destino querido de quem procura sossego e lua de mel.'],
+['maceio','Praia do Gunga',['Praia do Francês','Pajuçara','Maragogi'],['Fica em Roteiro, ao sul de Maceió.','Um imenso coqueiral à beira-mar.','Do mirante, falésias coloridas e o encontro da lagoa com o mar.'],'Dá para ir de carro ou de barco, saindo da Barra de São Miguel.'],
+['maceio','Praia do Francês',['Pajuçara','Praia do Gunga','Ponta Verde'],['Fica em Marechal Deodoro, a uns 25 km de Maceió.','Um recife forma um mar calminho de um lado.','Do outro lado as ondas atraem surfistas.'],'A cidade de Marechal Deodoro, ali perto, foi a primeira capital de Alagoas.'],
+['natal','Natal',['Fortaleza','Maceió','João Pessoa'],['Capital do Rio Grande do Norte.','O Morro do Careca é o cartão-postal da praia de Ponta Negra.','Pertinho dela fica o maior cajueiro do mundo, em Pirangi.'],'O Forte dos Reis Magos, na entrada do rio Potengi, é do século XVI.','Que cidade é essa?'],
+['natal','Pipa',['Maragogi','Jericoacoara','Morro de São Paulo'],['Fica no município de Tibau do Sul (RN).','Falésias avermelhadas à beira-mar.','A Baía dos Golfinhos é famosa por quem nada perto deles.'],'A vila mistura praia tranquila de dia e restaurantes animados à noite.'],
+['natal','Genipabu',['Pipa','Maracajaú','Ponta Negra'],['Fica em Extremoz, pertinho de Natal.','Tem passeio de dromedário nas dunas.','Buggy nas dunas “com ou sem emoção”.'],'O bugueiro pergunta antes: escolha “com emoção” só se tiver coragem.'],
+['natal','Maracajaú',['Maragogi','Genipabu','Pipa'],['Fica a cerca de 60 km ao norte de Natal.','Os parrachos são piscinas naturais longe da costa.','Mergulho de snorkel em mar raso cheio de peixes coloridos.'],'O passeio depende da maré baixa, a agência confere a data certa.'],
+['fortaleza','Fortaleza',['Natal','Recife','São Luís'],['Capital do Ceará.','Tem a Praia do Futuro, famosa pelas barracas enormes.','Pertinho dela fica um dos maiores parques aquáticos do Brasil, em Aquiraz.'],'O Mercado Central é o lugar certo para comprar castanha e renda.','Que cidade é essa?'],
+['fortaleza','Jericoacoara',['Lençóis Maranhenses','Pipa','Fernando de Noronha'],['As ruas da vila são de areia.','Tem a famosa Pedra Furada e a Árvore da Preguiça.','Todo fim de tarde o povo sobe a duna para aplaudir o pôr do sol.'],'O último trecho até a vila é feito em carro 4x4.'],
+['fortaleza','Canoa Quebrada',['Jericoacoara','Pipa','Morro Branco'],['Fica no município de Aracati, no Ceará.','Falésias avermelhadas e passeios de buggy.','Uma lua e uma estrela esculpidas na falésia viraram o símbolo do lugar.'],'O pôr do sol visto do alto das falésias é programa obrigatório.'],
+['fortaleza','Cumbuco',['Canoa Quebrada','Jericoacoara','Morro Branco'],['Fica em Caucaia, a cerca de 30 km de Fortaleza.','Um dos points de kitesurf mais famosos do Brasil.','Buggy pelas dunas e lagoas, com direito a “esquibunda”.'],'Os ventos fortes do segundo semestre atraem kitesurfistas do mundo todo.'],
+['fortaleza','Morro Branco',['Canoa Quebrada','Cumbuco','Jericoacoara'],['Fica em Beberibe, no litoral leste do Ceará.','Um labirinto de falésias coloridas.','Artesãos enchem garrafinhas com desenhos de areia colorida.'],'Vale levar uma garrafinha de areia de lembrança, feita na hora.'],
+['recife','Recife',['Salvador','Fortaleza','Olinda'],['Capital de Pernambuco.','Tem tantos rios e pontes que ganhou o apelido de “Veneza brasileira”.','O Marco Zero fica no Recife Antigo.'],'Dali é pertinho chegar a Porto de Galinhas e a Olinda.','Que cidade é essa?'],
+['recife','Olinda',['Salvador','São Luís','Recife'],['Fica colada em Recife.','Ladeiras e igrejas coloniais tombadas pela UNESCO.','No Carnaval, bonecos gigantes descem as ladeiras.'],'Do Alto da Sé dá para ver o mar e os prédios de Recife ao fundo.'],
+['recife','Porto de Galinhas',['Maragogi','Pipa','Morro de São Paulo'],['Fica no litoral sul de Pernambuco.','As piscinas naturais aparecem na maré baixa e você chega nelas de jangada.','O nome vem das galinhas-d’angola e virou símbolo da vila.'],'Dica de ouro: consulte a tábua de marés, as piscinas ficam melhores com maré bem baixa.'],
+['recife','Praia dos Carneiros',['Porto de Galinhas','Maragogi','São Miguel dos Milagres'],['Fica no litoral sul de Pernambuco.','Mar calmo com piscinas naturais e coqueirais.','Tem uma igrejinha branca bem na beira da areia.'],'A capelinha de São Benedito é cenário de muitos casamentos.'],
+['recife','Fernando de Noronha',['Morro de São Paulo','Maragogi','Porto de Galinhas'],['É um arquipélago que pertence a Pernambuco.','O visitante paga uma taxa de preservação ambiental por dia.','Tem a Baía do Sancho e é famoso pelos golfinhos-rotadores.'],'O número de visitantes é controlado, por isso vale reservar com antecedência.']
+].map(([r,a,d,c,f,p])=>({r,a,d,c,f,p}));
+
+const TITLES=[[0,'Turista de primeira viagem'],[4,'Mochileiro iniciante'],[6,'Viajante de carteirinha'],[8,'Guia de turismo'],[10,'Embaixador DG']];
+const app=document.getElementById('app'), hud=document.getElementById('hud');
+let S, tick=null;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function best(v){try{if(v!=null)localStorage.setItem('dg-quiz-brasil-best',v);return +localStorage.getItem('dg-quiz-brasil-best')||0}catch(e){return 0}}
+function save(){try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}}
+function stamps(hit){return `<div class="stamps">${KEYS.map(k=>`<span class="${hit?(hit[k]?'hit':'miss'):''}">${DEST[k][0]}</span>`).join('')}</div>`}
+
+/* Uma pergunta de cada destino, em ordem sorteada */
+function pick(){
+  return shuffle(KEYS).map(k=>{const l=Q.map((q,i)=>i).filter(i=>Q[i].r===k),i=l[Math.random()*l.length|0];return {i,o:shuffle([Q[i].a,...Q[i].d])}});
+}
+
+function home(){
+  stop();S={v:'home'};save();hud.textContent='0 pts';
+  const b=best();
+  app.innerHTML=`<div class="pad"><div class="pic">${SCENES.rio}</div>
+  <h2 class="q">Quantos destinos você reconhece?</h2>
+  <p class="muted">Uma pergunta sobre cada um dos ${N} destinos mais queridos do Brasil, com ${TIME} segundos para responder. Quanto menos dicas usar, mais pontos ganha.</p>
+  ${stamps()}
+  ${b?`<p class="small muted">Seu recorde: <b>${b} pontos</b></p>`:''}
+  <div class="row"><button class="go" id="play">Jogar</button></div></div>`;
+  document.getElementById('play').onclick=start;
+}
+
+function start(){S={ver:2,v:'q',list:pick(),k:0,score:0,hits:0,reg:{},clues:1,left:TIME,done:null,sel:null};ask()}
+
+const BULB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>';
+
+function ask(){
+  const it=S.list[S.k],q=Q[it.i],D=DEST[q.r];
+  hud.textContent=`${S.score} pts`;
+  app.innerHTML=`<div class="pad">
+  <div class="prog"><span>Pergunta <b>${S.k+1} de ${N}</b></span><em><i style="width:${(S.k+1)/N*100}%"></i></em></div>
+  <div class="pic">${SCENES[D[2]]}<span class="tag">${D[1]}</span></div>
+  <div class="timer" title="Tempo"><i id="bar"></i></div>
+  <h2 class="q">${q.p||'Que lugar é esse?'}</h2>
+  <ol class="clues" id="clues"></ol>
+  <button class="more" id="more"></button>
+  <div class="opts" id="opts">${it.o.map((o,n)=>`<button id="o${n}" data-n="${n}" aria-pressed="false"><b class="l">${'ABCD'[n]}</b><span>${o}</span></button>`).join('')}</div>
+  <div id="fb"></div>
+  <div class="row"><button class="go" id="next">Confirmar resposta</button></div></div>`;
+  drawClues(false);
+  document.getElementById('more').onclick=()=>{if(S.clues<3&&!S.done){S.clues++;drawClues(true);save()}};
+  document.querySelectorAll('#opts button').forEach(b=>b.onclick=()=>{if(S.done)return;S.sel=+b.dataset.n;drawSel();save()});
+  if(S.done!==null)return reveal();
+  drawSel();
+  document.getElementById('next').onclick=()=>{if(S.sel!=null)answer(it.o[S.sel])};
+  stop();tick=setInterval(()=>{S.left-=.25;bar();if(S.left<=0)answer(null)},250);bar();save();
+}
+
+function drawSel(){
+  document.querySelectorAll('#opts button').forEach(b=>{const on=+b.dataset.n===S.sel;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});
+  document.getElementById('next').disabled=S.sel==null;
+}
+
+function drawClues(anim){
+  const q=Q[S.list[S.k].i];
+  document.getElementById('clues').innerHTML=q.c.slice(0,S.clues).map((c,n)=>`<li class="${anim&&n===S.clues-1?'new':''}">${c}</li>`).join('');
+  const m=document.getElementById('more');
+  m.disabled=S.clues>=3||S.done!==null;
+  m.innerHTML=BULB+(S.clues>=3?'Todas as dicas abertas':'Mais uma dica (−100 pts)');
+}
+
+function bar(){const b=document.getElementById('bar');if(!b)return;const p=Math.max(0,S.left/TIME*100);b.style.width=p+'%';b.classList.toggle('low',S.left<=5)}
+function stop(){clearInterval(tick);tick=null}
+
+function answer(choice){
+  if(S.done!==null)return;stop();
+  const q=Q[S.list[S.k].i],ok=choice===q.a,pts=ok?(4-S.clues)*100+Math.round(S.left*5):0;
+  S.done={choice,ok,pts};S.score+=pts;if(ok)S.hits++;
+  S.reg[q.r]=ok;
+  save();reveal();
+}
+
+function reveal(){
+  const it=S.list[S.k],q=Q[it.i],d=S.done;
+  hud.textContent=`${S.score} pts`;
+  it.o.forEach((o,n)=>{const b=document.getElementById('o'+n);b.disabled=true;b.classList.remove('sel');if(o===q.a)b.classList.add('ok');else if(o===d.choice)b.classList.add('bad')});
+  drawClues(false);bar();
+  const last=S.k===N-1;
+  document.getElementById('fb').innerHTML=`<div class="fb"><strong>${d.ok?`Acertou! +${d.pts} pontos`:d.choice===null?`Tempo esgotado! Era ${q.a}.`:`Quase! Era ${q.a}.`}</strong><p>${q.f}</p></div>`;
+  const nx=document.getElementById('next');nx.disabled=false;nx.textContent=last?'Ver meu resultado':'Próxima pergunta';nx.onclick=()=>{if(last)end();else{S.k++;S.clues=1;S.left=TIME;S.done=null;S.sel=null;ask()}};nx.focus({preventScroll:true});
+}
+
+function end(){
+  stop();S.v='end';save();
+  const title=TITLES.filter(t=>S.hits>=t[0]).pop()[1],rec=S.score>best();
+  if(rec)best(S.score);
+  hud.textContent=`${S.score} pts`;
+  S.want=S.want||[];
+  const dare=`Acertei ${S.hits} de ${N} no quiz Volta ao Brasil da DG Viagens (${S.score} pontos). Duvido você me passar!`;
+  app.innerHTML=`<div class="pad"><div class="pic">${SCENES.foz}</div>
+  <p class="muted" style="margin:0">Você acertou ${S.hits} de ${N}</p>
+  <div class="big">${S.score} pts</div>
+  <h2>${title}</h2>
+  ${rec?'<p><b>Novo recorde!</b></p>':''}
+  <p class="small muted" style="margin-top:12px">Seu passaporte: em laranja, os destinos que você acertou.</p>
+  ${stamps(S.reg)}
+  <div class="want">
+    <h3>Quer conhecer de verdade?</h3>
+    <p class="small muted" id="wantHint"></p>
+    <div class="picks" id="picks">${KEYS.map(k=>`<button class="pk" id="pk-${k}" data-k="${k}" aria-pressed="false">${DEST[k][0]}</button>`).join('')}</div>
+    <a class="btn zap" id="zap" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+  </div>
+  <div class="row">
+    <a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent(dare)}" target="_blank" rel="noopener">Desafiar amigos no WhatsApp</a>
+    <button class="go" id="again">Jogar de novo</button>
+  </div>
+  <p class="small muted" style="text-align:center;margin-top:12px">DG Viagens no WhatsApp: ${ZAP_TXT}</p></div>`;
+  document.getElementById('again').onclick=start;
+  document.querySelectorAll('.pk').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.k,i=S.want.indexOf(k);
+    if(i>=0)S.want.splice(i,1);else if(S.want.length<3)S.want.push(k);
+    drawWant();save();
+  });
+  drawWant();
+}
+
+/* Escolha de até 3 destinos para o orçamento */
+function drawWant(){
+  const w=S.want,full=w.length>=3;
+  KEYS.forEach(k=>{const b=document.getElementById('pk-'+k),on=w.includes(k);b.setAttribute('aria-pressed',on);b.disabled=full&&!on});
+  const names=w.map(k=>DEST[k][0]),list=names.length>1?names.slice(0,-1).join(', ')+' e '+names[names.length-1]:names[0];
+  document.getElementById('wantHint').textContent=!w.length?'Escolha até 3 destinos e receba um orçamento da DG no WhatsApp.':full?'Pronto! Você escolheu 3 destinos. Toque de novo para trocar.':`Você escolheu ${w.length}. Pode escolher até 3.`;
+  const z=document.getElementById('zap');
+  z.classList.toggle('off',!w.length);
+  if(w.length){
+    const msg=`Oi, DG Viagens! Joguei o quiz Volta ao Brasil DG e fiquei com vontade de conhecer ${list}. Pode me mandar um orçamento?`;
+    z.href=`https://wa.me/${ZAP}?text=${encodeURIComponent(msg)}`;z.removeAttribute('aria-disabled');
+  }else{z.removeAttribute('href');z.setAttribute('aria-disabled','true')}
+}
+
+let booted=false;
+function boot(d){
+  if(booted)return;booted=true;
+  const okList=d&&d.ver===2&&Array.isArray(d.list)&&d.list.every(it=>Q[it.i]);
+  if(okList&&d.v==='q'){S=d;ask()}
+  else if(okList&&d.v==='end'){S=d;end()}
+  else home();
+}
+/* Abre o jogo mesmo se o claude.ai não mandar o estado salvo (visitante sem login) */
+try{const hot=window.claude&&window.claude.hot;if(hot&&hot.ready){hot.ready(d=>{try{boot(d||{})}catch(e){booted=false;boot({})}});setTimeout(()=>boot({}),500)}else boot((hot&&hot.data)||{})}catch(e){boot({})}
+})();
+</script>
+</body>
+</html>
